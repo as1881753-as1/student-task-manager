@@ -8,7 +8,34 @@
     <h1>Student Task Manager</h1>
     <p>Organize your academic tasks in one place.</p>
 
-    <input type="text" placeholder="Enter a task">
-    <button>Add Task</button>
+    <input type="text" id="task" placeholder="Enter a task">
+
+    <select id="priority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+    </select>
+
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            let task = document.getElementById("task").value;
+            let priority = document.getElementById("priority").value;
+
+            if (task.trim() === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.textContent = task + " - " + priority + " Priority";
+
+            document.getElementById("taskList").appendChild(li);
+            document.getElementById("task").value = "";
+        }
+    </script>
 </body>
 </html>
